@@ -15,6 +15,10 @@ export default function ComparisonTable({ onApplyForProgram }) {
           <p>Duration, fees, and eligibility across D.Pharm, B.Pharm &amp; M.Pharm.</p>
         </div>
 
+        <div className="table-scroll-hint" aria-hidden="true">
+          Swipe horizontally to compare all courses &rarr;
+        </div>
+
         <div className="table-wrap" role="region" aria-label="Course comparison table" tabIndex={0}>
           <table className="compare-table">
             <thead>

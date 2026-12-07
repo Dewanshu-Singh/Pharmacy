@@ -52,6 +52,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 106px;
+  overflow-x: clip;
 }
 
 body {
@@ -60,6 +61,7 @@ body {
   color: var(--slate-900);
   background: var(--surface);
   line-height: 1.6;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1145,6 +1147,15 @@ select {
 .compare-inner {
   position: relative;
   z-index: 1;
+}
+
+.table-scroll-hint {
+  display: none;
+  text-align: right;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--blue-700);
+  margin-bottom: 0.5rem;
 }
 
 .table-wrap {
@@ -2416,6 +2427,10 @@ select {
 
 /* Responsive Breakpoints */
 @media (max-width: 1060px) {
+  .site-header .container {
+    padding-inline: 1rem;
+  }
+
   .main-nav {
     display: none;
   }
@@ -2424,12 +2439,32 @@ select {
     display: flex;
   }
 
+  .hero {
+    min-height: auto;
+    padding-block: 6.75rem 3.5rem;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(15, 23, 42, 0.84) 0%,
+      rgba(15, 23, 42, 0.72) 55%,
+      rgba(15, 23, 42, 0.65) 100%
+    );
+  }
+
   .hero-grid,
   .labs-grid,
   .scholarships-layout,
   .faq-layout,
   .panel-details-grid {
     grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-program-pills,
+  .hero-stats-bar {
+    max-width: 100%;
   }
 
   .faq-sidebar-card {
@@ -2437,7 +2472,7 @@ select {
   }
 
   .labs-photo-frame {
-    min-height: 240px;
+    min-height: 280px;
     aspect-ratio: 16 / 10;
   }
 
@@ -2447,7 +2482,7 @@ select {
 
   .gallery-mosaic {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 220px;
+    grid-auto-rows: 210px;
   }
 
   .gallery-tile:nth-child(n) {
@@ -2475,12 +2510,34 @@ select {
 
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 2rem;
   }
 }
 
 @media (max-width: 720px) {
+  .container {
+    width: calc(100% - 1.5rem);
+  }
+
+  .section {
+    padding-block: 3.25rem;
+  }
+
+  .section-header {
+    margin-bottom: 1.75rem;
+  }
+
   .hide-mobile {
     display: none;
+  }
+
+  .header-inner {
+    min-height: 64px;
+    gap: 0.65rem;
+  }
+
+  .brand {
+    gap: 0.55rem;
   }
 
   .brand-logo-img {
@@ -2488,12 +2545,12 @@ select {
   }
 
   .brand-badge-naac {
-    height: 38px;
-    margin: -6px -2px;
+    height: 36px;
+    margin: -5px -2px;
   }
 
   .brand-badge-nirf {
-    height: 32px;
+    height: 30px;
     margin: -3px 0;
   }
 
@@ -2508,55 +2565,266 @@ select {
   }
 
   .site-header.is-scrolled .container {
-    padding-inline: 1rem;
+    padding-inline: 0.9rem;
+  }
+
+  .site-header.is-scrolled .header-inner {
+    min-height: 60px;
   }
 
   .hero {
-    padding-block: 6.25rem 3rem;
+    padding-block: 5.5rem 2.75rem;
   }
 
-  .hero-program-pills,
-  .hero-stats-bar,
-  .panel-metrics-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .hero-title {
+    font-size: clamp(2.15rem, 8.5vw, 2.85rem);
+  }
+
+  .hero-subtitle {
+    font-size: 0.96rem;
+    margin-bottom: 1.25rem;
   }
 
   .hero-program-pills {
     grid-template-columns: 1fr;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .program-jump-pill {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.68rem 0.95rem;
+  }
+
+  .hero-ctas {
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-ctas .btn {
+    width: 100%;
+  }
+
+  .hero-stats-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0.55rem;
+    gap: 0.25rem;
   }
 
   .stat-item {
     border-right: 0;
-    padding-block: 0.35rem;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   }
 
-  .program-tabs,
-  .curriculum-split,
-  .sectors-grid,
-  .steps-grid,
-  .trust-grid,
-  .form-row,
-  .footer-grid,
-  .labs-photo-secondary,
-  .gallery-mosaic {
-    grid-template-columns: 1fr;
+  .stat-item:nth-last-child(-n + 2) {
+    border-bottom: 0;
   }
 
-  .gallery-tile:nth-child(n) {
-    grid-column: span 1;
-    grid-row: span 1;
+  .enquiry-card {
+    padding: 1.35rem 1.15rem;
   }
 
-  .faq-answer p {
-    padding: 0 1.15rem 1.1rem;
+  /* Compact 3-tab switcher on mobile */
+  .program-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .program-tab {
+    padding: 0.72rem 0.6rem;
+    align-items: center;
+    text-align: center;
+    border-radius: 12px;
+  }
+
+  .tab-step {
+    font-size: 0.62rem;
+    letter-spacing: 0.03em;
+  }
+
+  .tab-name {
+    font-size: 1.02rem;
+  }
+
+  .tab-sub {
+    font-size: 0.68rem;
   }
 
   .panel-hero-card {
     flex-direction: column;
     align-items: flex-start;
+    padding: 1.35rem;
+    gap: 1.25rem;
   }
 
   .panel-hero-cta {
     width: 100%;
+    min-width: 0;
+  }
+
+  .panel-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .detail-card {
+    padding: 1.25rem;
+  }
+
+  .curriculum-split,
+  .sectors-grid,
+  .steps-grid,
+  .trust-grid,
+  .form-row,
+  .labs-photo-secondary {
+    grid-template-columns: 1fr;
+  }
+
+  .table-scroll-hint {
+    display: block;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 0.78rem 0.88rem;
+    font-size: 0.85rem;
+  }
+
+  .labs-photo-frame {
+    min-height: 220px;
+  }
+
+  .labs-floating-badge {
+    left: 0.75rem;
+    bottom: 0.75rem;
+    right: 0.75rem;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .labs-photo-secondary img {
+    height: 180px;
+  }
+
+  /* Crisp 2-column mobile mosaic */
+  .gallery-mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 150px;
+    gap: 0.65rem;
+  }
+
+  .gallery-tile {
+    border-width: 3px;
+    border-radius: 13px;
+  }
+
+  .gallery-tile:nth-child(1),
+  .gallery-tile:nth-child(10) {
+    grid-column: span 2;
+  }
+
+  .lightbox-backdrop {
+    padding: 0.75rem;
+  }
+
+  .lightbox-footer {
+    padding: 0.9rem 1rem;
+  }
+
+  .lightbox-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .faq-sidebar-card {
+    padding: 1.35rem;
+  }
+
+  .faq-question {
+    padding: 0.95rem 1rem;
+    font-size: 0.92rem;
+  }
+
+  .faq-q-left {
+    gap: 0.65rem;
+  }
+
+  .faq-answer p {
+    padding: 0 1rem 1.1rem;
+  }
+
+  .cta-banner {
+    padding-block: 2.5rem;
+  }
+
+  .cta-banner-actions {
+    width: 100%;
+  }
+
+  .cta-banner-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .site-footer {
+    padding-block: 2.75rem 1.4rem;
+  }
+
+  .footer-brand-logos {
+    padding: 0.55rem 0.85rem;
+    gap: 0.6rem;
+  }
+
+  .footer-sgvu-logo {
+    height: 26px;
+  }
+
+  .footer-badge-naac {
+    height: 36px;
+    margin: -5px -2px;
+  }
+
+  .footer-badge-nirf {
+    height: 30px;
+    margin: -3px 0;
+  }
+
+  .footer-contact-card {
+    padding: 1.25rem;
+  }
+
+  .footer-contact-item strong {
+    font-size: 0.86rem;
+    word-break: break-word;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav-cta {
+    display: none;
+  }
+
+  .brand-logo-img {
+    height: 23px;
+  }
+
+  .brand-badge-naac {
+    height: 32px;
+  }
+
+  .brand-badge-nirf {
+    height: 27px;
+  }
+
+  .gallery-mosaic {
+    grid-auto-rows: 132px;
+    gap: 0.55rem;
   }
 }
